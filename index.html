@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI有招培训海报 - 在线编辑器</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;800;900&display=swap');
+        
+        /* 腾讯体字体引入 */
+        @font-face {
+            font-family: 'TencentSans';
+            src: url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W3.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W3.woff') format('woff');
+            font-weight: 300;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'TencentSans';
+            src: url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W4.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W4.woff') format('woff');
+            font-weight: 400;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'TencentSans';
+            src: url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W5.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W5.woff') format('woff');
+            font-weight: 500;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'TencentSans';
+            src: url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W6.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W6.woff') format('woff');
+            font-weight: 600;
+            font-display: swap;
+        }
+        
+        @font-face {
+            font-family: 'TencentSans';
+            src: url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W7.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/Tencent/tencent-sans/TencentSans-W7.woff') format('woff');
+            font-weight: 700;
+            font-display: swap;
+        }
+        
+        :root {
+            --bg-primary: #FFF8E1;
+            --border-dark: #111;
+            --accent-blue: #2563eb;
+            --accent-purple: #7c3aed;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --text-dark: #111;
+            --shadow-hard: 4px 4px 0px var(--border-dark);
+        }
+        
+        body {
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: #f3f4f6;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .header-banner {
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid var(--border-dark);
+            box-shadow: var(--shadow-hard);
+        }
+
+        .header-banner h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: 700;
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        .header-banner p {
+            margin: 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .controls {
+            max-width: 400px;
+            margin: 0 auto 20px;
+            background: white;
+            padding: 20px;
+            border: 3px solid var(--border-dark);
+            border-radius: 15px;
+            box-shadow: var(--shadow-hard);
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .control-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--border-dark);
+            border-radius: 8px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--border-dark);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .file-upload-area:hover {
+            background: #f0f0f0;
+            border-color: var(--accent-blue);
+        }
+
+        .file-upload-area.dragover {
+            background: #e3f2fd;
+            border-color: var(--accent-blue);
+        }
+
+        .upload-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .upload-hint {
+            font-size: 12px;
+            color: #999;
+        }
+
+        #qrFileInput {
+            display: none;
+        }
+
+        .preview-image {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 2px solid var(--border-dark);
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .export-btn {
+            padding: 12px 20px;
+            border: 3px solid var(--border-dark);
+            border-radius: 12px;
+            background: var(--accent-blue);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-hard);
+            transition: all 0.2s ease;
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            font-size: 14px;
+        }
+
+        .export-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--border-dark);
+        }
+
+        .export-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: none;
+        }
+
+        .poster-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .poster {
+            width: 400px;
+            min-height: 580px;
+            background: var(--bg-primary);
+            position: relative;
+            border: none;
+            box-shadow: none;
+            display: flex;
+            flex-direction: column;
+            animation: posterPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes posterPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .poster::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-green);
+            border: 3px solid var(--border-dark);
+            border-radius: 50%;
+            box-shadow: var(--shadow-hard);
+            z-index: 1;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .poster::after {
+            content: '';
+            position: absolute;
+            bottom: 100px;
+            left: -30px;
+            width: 80px;
+            height: 80px;
+            background: var(--accent-orange);
+            border: 3px solid var(--border-dark);
+            transform: rotate(45deg);
+            box-shadow: var(--shadow-hard);
+            z-index: 1;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(45deg); }
+            100% { transform: rotate(405deg); }
+        }
+
+        .header {
+            padding: 25px 25px 10px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .series-title {
+            font-size: 44px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            font-family: 'Noto Serif SC', serif;
+            color: var(--text-dark);
+            animation: titleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .episode-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+        }
+
+        .episode {
+            background: var(--accent-red);
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            border: 3px solid var(--border-dark);
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: var(--shadow-hard);
+            transform: rotate(-2deg);
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .content {
+            padding: 5px 25px 12px;
+            position: relative;
+            z-index: 10;
+            flex: 1;
+        }
+
+        .main-topic {
+            background: white;
+            border: 3px solid var(--border-dark);
+            border-radius: 20px;
+            padding: 16px 15px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-hard);
+            transform: rotate(1deg);
+            animation: cardFloat 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        .topic-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        .topic-info {
+            flex: 1;
+            text-align: center;
+        }
+
+        .speaker-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 3px solid var(--border-dark);
+            object-fit: cover;
+            box-shadow: 2px 2px 0px var(--border-dark);
+            flex-shrink: 0;
+        }
+
+        .speaker-avatar-placeholder {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 3px solid var(--border-dark);
+            background: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: 800;
+            box-shadow: 2px 2px 0px var(--border-dark);
+            flex-shrink: 0;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: rotate(1deg) translateY(0); }
+            50% { transform: rotate(1deg) translateY(-5px); }
+        }
+
+        .topic-badge {
+            background: var(--accent-red);
+            color: white;
+            padding: 6px 16px;
+            border: 2px solid var(--border-dark);
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 2px 2px 0px var(--border-dark);
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .topic-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.2;
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        .speaker {
+            color: var(--text-dark);
+            font-size: 12px;
+            font-weight: 600;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        .section-title {
+            background: var(--accent-blue);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 8px 16px;
+            border: 3px solid var(--border-dark);
+            border-radius: 25px;
+            margin-bottom: 10px;
+            text-align: center;
+            box-shadow: var(--shadow-hard);
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            transform: rotate(-1deg);
+            animation: sectionTitleSlide 3s ease-in-out infinite;
+        }
+
+        @keyframes sectionTitleSlide {
+            0%, 100% { transform: rotate(-1deg) translateX(0); }
+            50% { transform: rotate(-1deg) translateX(5px); }
+        }
+
+        .info-grid {
+            background: white;
+            padding: 15px;
+            border: 3px solid var(--border-dark);
+            border-radius: 15px;
+            box-shadow: var(--shadow-hard);
+            animation: cardFloat 4s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 2px solid rgba(17, 17, 17, 0.1);
+            animation: itemBounce 2s ease-in-out infinite;
+            animation-delay: calc(var(--delay) * 0.2s);
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-item:nth-child(1) { --delay: 0; }
+        .info-item:nth-child(2) { --delay: 1; }
+        .info-item:nth-child(3) { --delay: 2; }
+
+        @keyframes itemBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        .info-icon {
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .info-value a {
+            color: var(--accent-blue);
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        .description {
+            background: white;
+            padding: 15px 15px;
+            border: 3px solid var(--border-dark);
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-hard);
+            transform: rotate(-0.5deg);
+            animation: descriptionWave 3s ease-in-out infinite;
+        }
+
+        @keyframes descriptionWave {
+            0%, 100% { transform: rotate(-0.5deg) scale(1); }
+            50% { transform: rotate(-0.5deg) scale(1.02); }
+        }
+
+        .description-text {
+            color: var(--text-dark);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .qr-section {
+            text-align: center;
+            padding: 8px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .qr-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .qr-text-area {
+            text-align: left;
+        }
+
+        .qr-main-text {
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            margin-bottom: 2px;
+        }
+
+        .qr-sub-text {
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            opacity: 0.8;
+        }
+
+        .qr-code-area {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-dark);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-weight: 600;
+            position: relative;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        .footer {
+            background: var(--accent-purple);
+            padding: 12px 25px;
+            text-align: center;
+            border-top: 3px solid var(--border-dark);
+            margin-top: auto;
+            animation: footerSlide 4s ease-in-out infinite;
+        }
+
+        @keyframes footerSlide {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(3px); }
+        }
+
+        .footer-text {
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border: 3px solid var(--border-dark);
+            animation: floatUpDown 6s ease-in-out infinite;
+            box-shadow: var(--shadow-hard);
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-orange);
+            top: 15%;
+            left: 10%;
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-green);
+            top: 45%;
+            right: 15%;
+            border-radius: 8px;
+            animation-delay: 2s;
+            transform: rotate(45deg);
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 50px;
+            height: 25px;
+            background: var(--accent-blue);
+            top: 70%;
+            left: 5%;
+            border-radius: 15px;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .export-buttons {
+                flex-direction: column;
+            }
+            
+            .export-btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-banner">
+        <h1>🎨 AI有招培训海报 - 在线编辑器</h1>
+        <p>专业的Neubrutalism风格海报制作工具，支持实时编辑和多格式导出</p>
+    </div>
+
+    <div class="controls">
+        <h2 style="text-align: center; margin-bottom: 20px; font-family: 'TencentSans', 'PingFang SC', 'Microsoft YaHei', sans-serif;">📝 内容编辑</h2>
+        
+        <div class="control-group">
+            <label>期数：</label>
+            <input type="text" id="episodeNumber" placeholder="第一期" />
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">示例：第一期</div>
+        </div>
+        
+        <div class="control-group">
+            <label>活动时间：</label>
+            <input type="text" id="eventTime" placeholder="" />
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">示例：11月14日 14:30-15:30</div>
+        </div>
+        
+        <div class="control-group">
+            <label>线下地点：</label>
+            <input type="text" id="offlineLocation" placeholder="" />
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">示例：腾讯广州大厦 TG-2803</div>
+        </div>
+        
+        <div class="control-group">
+            <label>分享主题：</label>
+            <input type="text" id="shareTitle" placeholder="" />
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">示例：《AI工具使用心得》</div>
+        </div>
+        
+        <div class="control-group">
+            <label>分享人：</label>
+            <input type="text" id="speaker" placeholder="" />
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">示例：WXG公共事务部 梁文悦 (wenyueliang)</div>
+        </div>
+        
+        <div class="control-group">
+            <label>线上会议号：</label>
+            <input type="text" id="meetingLink" placeholder="请输入会议号或会议链接" />
+        </div>
+        
+        <div class="control-group">
+            <label>内容简介：</label>
+            <textarea id="contentDescription" rows="3" placeholder="" style="width: 100%; padding: 10px; border: 2px solid var(--border-dark); border-radius: 8px; font-family: inherit; box-sizing: border-box; resize: vertical;"></textarea>
+            <div style="font-size: 12px; color: #666; margin-top: 5px;">示例：AI工具提效指南<br>助力工作&生活难题解决事半功倍</div>
+        </div>
+        
+        <div class="control-group">
+            <label>二维码图片：</label>
+            <input type="text" id="qrCodeUrl" placeholder="粘贴二维码图片链接，建议尺寸160×160px" />
+            
+            <div class="file-upload-area" onclick="document.getElementById('qrFileInput').click()">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">点击上传二维码图片</div>
+                <div class="upload-hint">或拖拽图片到此区域</div>
+            </div>
+            
+            <input type="file" id="qrFileInput" accept="image/*" />
+            <div id="imagePreview"></div>
+        </div>
+        
+        <div class="control-group">
+            <label>分享人头像：</label>
+            <input type="text" id="avatarUrl" placeholder="粘贴头像图片链接（可选）" />
+            
+            <div class="file-upload-area" onclick="document.getElementById('avatarFileInput').click()">
+                <div class="upload-icon">👤</div>
+                <div class="upload-text">点击上传头像图片</div>
+                <div class="upload-hint">或拖拽图片到此区域</div>
+            </div>
+            
+            <input type="file" id="avatarFileInput" accept="image/*" />
+            <div id="avatarPreview"></div>
+        </div>
+        
+        <div class="export-buttons">
+            <button class="export-btn" onclick="updatePoster()">🔄 更新海报</button>
+            <button class="export-btn" onclick="exportAsImage()">📸 导出PNG</button>
+            <button class="export-btn" onclick="exportHighQuality()">🎨 高清导出</button>
+            <button class="export-btn" onclick="exportAsGif()">🎬 导出GIF动图</button>
+        </div>
+    </div>
+
+    <div class="poster-container">
+        <div class="poster" id="poster">
+            <div class="floating-elements">
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+            </div>
+
+            <div class="header">
+                <div class="series-title">AI有招</div>
+            </div>
+
+            <div class="content">
+                <div class="main-topic">
+                    <div class="topic-badge" id="episodeBadgeDisplay">第一期</div>
+                    <div class="topic-content">
+                        <div class="topic-info">
+                            <div class="topic-title" id="shareTitleDisplay">《AI 工具使用心得》</div>
+                            <div class="speaker" id="speakerDisplay">WXG公共事务部 梁文悦 (wenyueliang)</div>
+                        </div>
+                        <div class="speaker-avatar-placeholder" id="speakerAvatar">梁</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-icon">🕐</div>
+                            <div class="info-content">
+                                <div class="info-label">活动时间</div>
+                                <div class="info-value" id="eventTimeDisplay">11月14日 14:30-15:30</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-content">
+                                <div class="info-label">线下地点</div>
+                                <div class="info-value" id="offlineLocationDisplay">腾讯广州大厦 TG-2803</div>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">💻</div>
+                            <div class="info-content">
+                                <div class="info-label">线上会议号</div>
+                                <div class="info-value">
+                                    <a href="#" id="meetingLinkDisplay">【待填入会议号】</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="description">
+                    <div class="description-text" id="contentDescriptionDisplay">
+                        AI工具提效指南<br>
+                        助力工作&生活难题解决事半功倍
+                    </div>
+                </div>
+
+                <div class="qr-section">
+                    <div class="qr-content">
+                        <div class="qr-text-area">
+                            <div class="qr-main-text">⭐️ 扫码添加会议列表</div>
+                            <div class="qr-sub-text">一起学习吧！</div>
+                        </div>
+                        <div class="qr-code-area" id="qrCodeArea">
+                            <div style="text-align: center; line-height: 1.2; font-size: 9px;">
+                                【请在此处粘贴】
+                                <br>
+                                【线上会议二维码】
+                                <br><br>
+                                <span style="font-size: 8px; opacity: 0.6;">
+                                    建议尺寸：80×80px
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div class="footer-text">提升AI应用能力 • 共同成长</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQrImage = null;
+        let currentAvatarImage = null;
+
+        function updatePoster() {
+            // 更新期数（现在显示在徽章位置）
+            const episodeNumber = document.getElementById('episodeNumber').value;
+            const episodeBadgeDisplay = document.getElementById('episodeBadgeDisplay');
+            if (episodeNumber) {
+                episodeBadgeDisplay.textContent = episodeNumber;
+            }
+
+            // 更新活动时间
+            const eventTime = document.getElementById('eventTime').value;
+            const eventTimeDisplay = document.getElementById('eventTimeDisplay');
+            if (eventTime) {
+                eventTimeDisplay.textContent = eventTime;
+            }
+
+            // 更新线下地点
+            const offlineLocation = document.getElementById('offlineLocation').value;
+            const offlineLocationDisplay = document.getElementById('offlineLocationDisplay');
+            if (offlineLocation) {
+                offlineLocationDisplay.textContent = offlineLocation;
+            }
+
+            // 更新分享主题
+            const shareTitle = document.getElementById('shareTitle').value;
+            const shareTitleDisplay = document.getElementById('shareTitleDisplay');
+            if (shareTitle) {
+                shareTitleDisplay.textContent = shareTitle;
+            }
+
+            // 更新分享人（去掉"分享人："前缀）
+            const speaker = document.getElementById('speaker').value;
+            const speakerDisplay = document.getElementById('speakerDisplay');
+            if (speaker) {
+                speakerDisplay.textContent = speaker;
+            }
+
+            // 更新会议号
+            const meetingLink = document.getElementById('meetingLink').value;
+            const meetingLinkDisplay = document.getElementById('meetingLinkDisplay');
+            if (meetingLink) {
+                meetingLinkDisplay.href = meetingLink;
+                meetingLinkDisplay.textContent = meetingLink;
+            }
+
+            // 更新内容简介
+            const contentDescription = document.getElementById('contentDescription').value;
+            const contentDescriptionDisplay = document.getElementById('contentDescriptionDisplay');
+            if (contentDescription) {
+                // 将换行符转换为<br>标签
+                const formattedContent = contentDescription.replace(/\n/g, '<br>');
+                contentDescriptionDisplay.innerHTML = formattedContent;
+            }
+
+            const qrCodeArea = document.getElementById('qrCodeArea');
+            if (currentQrImage) {
+                qrCodeArea.innerHTML = `<img src="${currentQrImage}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;" alt="二维码" />`;
+            } else {
+                const qrCodeUrl = document.getElementById('qrCodeUrl').value;
+                if (qrCodeUrl) {
+                    qrCodeArea.innerHTML = `<img src="${qrCodeUrl}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;" alt="二维码" />`;
+                }
+            }
+
+            const speakerAvatar = document.getElementById('speakerAvatar');
+            if (currentAvatarImage) {
+                speakerAvatar.innerHTML = `<img src="${currentAvatarImage}" class="speaker-avatar" alt="分享人头像" />`;
+            } else {
+                const avatarUrl = document.getElementById('avatarUrl').value;
+                if (avatarUrl) {
+                    speakerAvatar.innerHTML = `<img src="${avatarUrl}" class="speaker-avatar" alt="分享人头像" />`;
+                } else {
+                    speakerAvatar.innerHTML = '梁';
+                    speakerAvatar.className = 'speaker-avatar-placeholder';
+                }
+            }
+        }
+
+        function handleFileUpload(file, type = 'qr') {
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (type === 'qr') {
+                        currentQrImage = e.target.result;
+                        
+                        // 显示预览
+                        const preview = document.getElementById('imagePreview');
+                        preview.innerHTML = `
+                            <div style="margin-top: 10px;">
+                                <img src="${currentQrImage}" class="preview-image" alt="预览" />
+                                <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                                    已上传：${file.name}
+                                </div>
+                            </div>
+                        `;
+                        
+                        // 清空URL输入框
+                        document.getElementById('qrCodeUrl').value = '';
+                    } else if (type === 'avatar') {
+                        currentAvatarImage = e.target.result;
+                        
+                        // 显示预览
+                        const preview = document.getElementById('avatarPreview');
+                        preview.innerHTML = `
+                            <div style="margin-top: 10px;">
+                                <img src="${currentAvatarImage}" class="preview-image" alt="头像预览" style="border-radius: 50%;" />
+                                <div style="font-size: 12px; color: #666; margin-top: 5px;">
+                                    已上传：${file.name}
+                                </div>
+                            </div>
+                        `;
+                        
+                        // 清空URL输入框
+                        document.getElementById('avatarUrl').value = '';
+                    }
+                    
+                    // 自动更新海报
+                    updatePoster();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                alert('请选择有效的图片文件！');
+            }
+        }
+
+        // 文件上传事件
+        document.addEventListener('DOMContentLoaded', function() {
+            // 二维码上传
+            const qrFileInput = document.getElementById('qrFileInput');
+            const qrUploadAreas = document.querySelectorAll('.file-upload-area');
+            
+            qrFileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files[0], 'qr');
+                }
+            });
+            
+            // 头像上传
+            const avatarFileInput = document.getElementById('avatarFileInput');
+            
+            avatarFileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    handleFileUpload(e.target.files[0], 'avatar');
+                }
+            });
+            
+            // 为每个上传区域添加拖拽功能
+            qrUploadAreas.forEach((uploadArea, index) => {
+                const type = index === 0 ? 'qr' : 'avatar';
+                
+                uploadArea.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    uploadArea.classList.add('dragover');
+                });
+                
+                uploadArea.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    uploadArea.classList.remove('dragover');
+                });
+                
+                uploadArea.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    uploadArea.classList.remove('dragover');
+                    
+                    if (e.dataTransfer.files.length > 0) {
+                        handleFileUpload(e.dataTransfer.files[0], type);
+                    }
+                });
+            });
+            
+            // URL输入框变化时清空上传的图片
+            document.getElementById('qrCodeUrl').addEventListener('input', function() {
+                if (this.value) {
+                    currentQrImage = null;
+                    document.getElementById('imagePreview').innerHTML = '';
+                }
+            });
+            
+            document.getElementById('avatarUrl').addEventListener('input', function() {
+                if (this.value) {
+                    currentAvatarImage = null;
+                    document.getElementById('avatarPreview').innerHTML = '';
+                }
+            });
+            
+            // 初始化 - 清空所有默认值
+            document.getElementById('episodeNumber').value = '';
+            document.getElementById('shareTitle').value = '';
+            document.getElementById('speaker').value = '';
+            document.getElementById('eventTime').value = '';
+            document.getElementById('offlineLocation').value = '';
+            document.getElementById('meetingLink').value = '';
+            document.getElementById('contentDescription').value = '';
+            
+            // 设置默认显示文本
+            document.getElementById('episodeBadgeDisplay').textContent = '【待填入期数】';
+            document.getElementById('shareTitleDisplay').textContent = '【待填入分享主题】';
+            document.getElementById('speakerDisplay').textContent = '【待填入分享人】';
+            document.getElementById('eventTimeDisplay').textContent = '【待填入活动时间】';
+            document.getElementById('offlineLocationDisplay').textContent = '【待填入线下地点】';
+            document.getElementById('meetingLinkDisplay').textContent = '【待填入会议号】';
+            document.getElementById('contentDescriptionDisplay').innerHTML = '【待填入内容简介】';
+        });
+
+        function exportAsImage() {
+            const poster = document.getElementById('poster');
+            const rect = poster.getBoundingClientRect();
+            
+            html2canvas(poster, {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#FFF8E1',
+                width: rect.width,
+                height: rect.height
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'AI有招培训海报.png';
+                link.href = canvas.toDataURL('image/png', 1.0);
+                link.click();
+            }).catch(error => {
+                alert('导出失败: ' + error.message);
+            });
+        }
+
+        function exportHighQuality() {
+            const poster = document.getElementById('poster');
+            
+            poster.style.animation = 'none';
+            poster.querySelectorAll('*').forEach(el => {
+                el.style.animation = 'none';
+                el.style.transition = 'none';
+            });
+            
+            setTimeout(() => {
+                html2canvas(poster, {
+                    scale: 3,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#FFF8E1',
+                    width: 400,
+                    height: 650
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'AI有招培训海报_高清版.png';
+                    link.href = canvas.toDataURL('image/png', 1.0);
+                    link.click();
+                    
+                    location.reload();
+                }).catch(error => {
+                    alert('高清导出失败: ' + error.message);
+                });
+            }, 500);
+        }
+
+        function exportAsGif() {
+            const poster = document.getElementById('poster');
+            const exportBtn = event.target;
+            
+            // 显示进度提示
+            exportBtn.textContent = '🎬 生成中...';
+            exportBtn.disabled = true;
+            
+            const gif = new GIF({
+                workers: 2,
+                quality: 10,
+                width: 400,
+                height: 650,
+                workerScript: 'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js'
+            });
+            
+            let frameCount = 0;
+            const totalFrames = 30; // 3秒动画，10fps
+            const interval = 100; // 100ms间隔
+            
+            function captureFrame() {
+                html2canvas(poster, {
+                    scale: 1,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#FFF8E1',
+                    width: 400,
+                    height: 650
+                }).then(canvas => {
+                    gif.addFrame(canvas, {delay: interval});
+                    frameCount++;
+                    
+                    // 更新进度
+                    const progress = Math.round((frameCount / totalFrames) * 100);
+                    exportBtn.textContent = `🎬 生成中... ${progress}%`;
+                    
+                    if (frameCount < totalFrames) {
+                        setTimeout(captureFrame, interval);
+                    } else {
+                        // 开始渲染GIF
+                        exportBtn.textContent = '🎬 渲染中...';
+                        gif.render();
+                    }
+                }).catch(error => {
+                    console.error('Frame capture failed:', error);
+                    exportBtn.textContent = '🎬 导出GIF动图';
+                    exportBtn.disabled = false;
+                    alert('GIF导出失败: ' + error.message);
+                });
+            }
+            
+            gif.on('finished', function(blob) {
+                const link = document.createElement('a');
+                link.download = 'AI有招培训海报_动图版.gif';
+                link.href = URL.createObjectURL(blob);
+                link.click();
+                
+                // 恢复按钮状态
+                exportBtn.textContent = '🎬 导出GIF动图';
+                exportBtn.disabled = false;
+            });
+            
+            gif.on('progress', function(p) {
+                const progress = Math.round(p * 100);
+                exportBtn.textContent = `🎬 渲染中... ${progress}%`;
+            });
+            
+            // 开始捕获帧
+            captureFrame();
+        }
+
+
+    </script>
+</body>
+</html>
